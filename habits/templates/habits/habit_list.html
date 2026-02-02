@@ -1,0 +1,45 @@
+{% extends 'habits/base.html' %}
+
+{% block title %}My Habits{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Habits for {{ today }}</h2>
+    <a href="{% url 'habit-create' %}" class="btn btn-success">Add New Habit</a>
+</div>
+
+<div class="row">
+    {% for item in habits %}
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><a href="{% url 'habit-detail' item.habit.id %}">{{ item.habit.name }}</a></h5>
+                <p class="card-text text-muted small">{{ item.habit.description|default:"" }}</p>
+                <div class="d-flex justify-content-between">
+                    <div>
+                        {% if item.status == 'done' %}
+                            <span class="badge badge-success">Done</span>
+                        {% elif item.status == 'skipped' %}
+                            <span class="badge badge-danger">Skipped</span>
+                        {% else %}
+                            <span class="badge badge-secondary">Pending</span>
+                        {% endif %}
+                    </div>
+                    <div class="btn-group">
+                        <a href="{% url 'toggle-completion' item.habit.id 'done' %}" class="btn btn-sm btn-outline-success {% if item.status == 'done' %}active{% endif %}">Done</a>
+                        <a href="{% url 'toggle-completion' item.habit.id 'skipped' %}" class="btn btn-sm btn-outline-danger {% if item.status == 'skipped' %}active{% endif %}">Skip</a>
+                    </div>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between">
+                     <a href="{% url 'habit-edit' item.habit.id %}" class="text-info small">Edit</a>
+                     <a href="{% url 'habit-delete' item.habit.id %}" class="text-danger small" onclick="return confirm('Are you sure?')">Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No habits yet. Click "Add New Habit" to start!</p>
+    {% endfor %}
+</div>
+{% endblock %}

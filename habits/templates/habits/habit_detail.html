@@ -1,0 +1,33 @@
+{% extends 'habits/base.html' %}
+
+{% block title %}{{ habit.name }} History{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2>{{ habit.name }}</h2>
+    <p class="text-muted">{{ habit.description|default:"" }}</p>
+    <a href="{% url 'habit-list' %}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h4>History (Last 30 Days)</h4>
+    </div>
+    <div class="card-body">
+        <div class="d-flex flex-wrap">
+            {% for entry in history %}
+                <div class="p-2 m-1 border text-center" style="width: 80px; {% if entry.status == 'done' %}background-color: #d4edda;{% elif entry.status == 'skipped' %}background-color: #f8d7da;{% endif %}">
+                    <small>{{ entry.date|date:"M d" }}</small><br>
+                    {% if entry.status == 'done' %}
+                        <span class="text-success">✔</span>
+                    {% elif entry.status == 'skipped' %}
+                        <span class="text-danger">✘</span>
+                    {% else %}
+                        <span class="text-muted">-</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
